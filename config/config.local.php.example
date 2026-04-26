@@ -1,0 +1,31 @@
+<?php
+/**
+ * Optional: save as config.local.php in this same folder (public/config/).
+ * It is loaded before config.php and replaces it entirely — copy the full contents
+ * of config.php here, then set DB_NAME / DB_PASS. Add config.local.php to .gitignore if it holds secrets.
+ */
+
+declare(strict_types=1);
+
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'put_your_mysql_database_name_here');
+define('DB_USER', 'root');
+define('DB_PASS', '');
+
+if (!defined('APP_ROOT_URL')) {
+    if (PHP_SAPI !== 'cli' && !empty($_SERVER['SCRIPT_NAME'])) {
+        $script = str_replace('\\', '/', (string) $_SERVER['SCRIPT_NAME']);
+        $marker = '/public/';
+        $pos = strpos($script, $marker);
+        if ($pos !== false) {
+            $detected = $pos === 0 ? '' : substr($script, 0, $pos);
+            define('APP_ROOT_URL', rtrim($detected, '/'));
+        }
+    }
+    if (!defined('APP_ROOT_URL')) {
+        define('APP_ROOT_URL', '/VmirProject');
+    }
+}
+
+define('PUBLIC_URL', (APP_ROOT_URL === '' ? '' : APP_ROOT_URL) . '/public');
+define('ASSETS_URL', (APP_ROOT_URL === '' ? '' : APP_ROOT_URL) . '/assets');
